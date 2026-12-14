@@ -281,3 +281,17 @@ A（选择 Zeabur 方案）
 
 - 大模型：deepseek-flash
 - 产出与修改：新增 `backend/scripts/initDb.js` 与 `npm run init-db`（云端一键建库建表 + 测试数据，支持 SSL，已修复 SQL 文件 BOM 导致的执行失败）；新增 `backend/zbpack.json`；DEPLOY.md 的 Zeabur 章节补充 MySQL 变量映射（`` 等）与在服务终端执行 `npm run init-db` 的步骤。
+
+---
+
+## 第 19 条
+
+- 时间：2026-12-14 17:15
+- 提示词全文：
+
+```
+https://zeabur.com停运了
+```
+
+- 大模型：deepseek-flash
+- 产出与修改：核实 zeabur.com 仍可访问（HTTP 200），其首页公告仅为 AI Hub 停运退款，但新版免费版已不含计算资源（只能管理自备服务器），不适合本项目免费部署；推荐改用 Render + TiDB Cloud Serverless；`render.yaml` 的 `DB_PORT` 默认值改为 4000（TiDB），`backend/DEPLOY.md` 的 Zeabur 章节标注为不适用。

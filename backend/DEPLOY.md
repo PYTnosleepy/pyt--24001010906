@@ -16,7 +16,12 @@
 
 ---
 
-## 方案一：Zeabur（后端 + MySQL 一站搞定）
+## 方案一：Zeabur（已不适用：免费版不含托管运行资源）
+
+> 2026-12 复查：Zeabur 免费版只剩「管理自己在别处购买的服务器」，新建项目的计算资源需要付费；平台本身仍在运营（其公告中的 Shut Down 仅指 AI Hub 产品）。因此本项目改用方案二 Render + TiDB Cloud。
+
+### 原 Zeabur 操作步骤（仅供已有自备服务器时参考）
+
 
 1. 用 GitHub 账号登录 <https://zeabur.com>，新建 Project。
 2. 项目里点 **Add Service → Git**，选择 `PYTnosleepy/pyt--24001010906` 仓库；根目录填 `backend`。
