@@ -295,3 +295,17 @@ https://zeabur.com停运了
 
 - 大模型：deepseek-flash
 - 产出与修改：核实 zeabur.com 仍可访问（HTTP 200），其首页公告仅为 AI Hub 停运退款，但新版免费版已不含计算资源（只能管理自备服务器），不适合本项目免费部署；推荐改用 Render + TiDB Cloud Serverless；`render.yaml` 的 `DB_PORT` 默认值改为 4000（TiDB），`backend/DEPLOY.md` 的 Zeabur 章节标注为不适用。
+
+---
+
+## 第 20 条
+
+- 时间：2026-12-14 17:20
+- 提示词全文：
+
+```
+有没有什么方便点的方法，我只是想做一个期末的演示
+```
+
+- 大模型：deepseek-flash
+- 产出与修改：新增根目录 `start-demo.bat` 一键启动脚本（检查 MySQL84、自动安装依赖、启动 906 端口后端并打开浏览器）；README 增加「快速演示」章节（一键/手动启动、演示账号、3 分钟演示脚本、临时隧道与长期托管两种在线方案）；确认 MySQL84 服务为开机自启。

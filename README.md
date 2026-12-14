@@ -236,3 +236,51 @@ window.PAN_CONFIG = { apiBase: 'https://你的后端地址' };
 `apiBase` 为空时仍按本地 906 端口 / GitHub Pages 静态演示运行；填写后前端会请求该地址的 `/api`，登录、注册、收藏、下单、后台与 AI 全部可用。
 
 详细的平台操作步骤（Zeabur 一站部署 / Render + TiDB Cloud / Railway）见 [backend/DEPLOY.md](backend/DEPLOY.md)。
+
+---
+
+## 十、快速演示（期末演示最省事）
+
+**不用部署公网后端，本地就是完整功能。** 项目仓库本身已满足指导书「Git 发布」要求（公开仓库、多次提交、规范 commit message），GitHub Pages 只是额外的静态展示。
+
+### 一键启动
+
+双击仓库根目录的 `start-demo.bat`：
+
+1. 检查 MySQL84 服务，未启动则自动 `net start`（该服务已设为开机自启）
+2. 检查依赖，首次运行自动 `npm install`
+3. 后端已在运行则跳过，否则新开一个窗口执行 `node app.js`（端口 906）
+4. 自动打开 <http://localhost:906/index.html>
+
+### 手动启动
+
+```powershell
+cd backend
+node app.js
+```
+
+浏览器打开 <http://localhost:906/index.html>。
+
+### 演示账号
+
+| 角色 | 用户名 | 密码 |
+| --- | --- | --- |
+| 管理员 | panyitian | admin123 |
+| 普通用户 | chenxiaoyu | 123456 |
+
+### 演示脚本建议（约 3 分钟）
+
+1. 首页：圆形主视觉、今日推荐、点击「加入购物车」
+2. 菜单：分类 / 热量筛选、排序、分页，收藏一个菜品
+3. 详情：URL 的 `?id=` 传参、tab 切换（介绍 / 营养 / 评价）、发布一条评价
+4. 登录 `chenxiaoyu / 123456` → 个人中心查看收藏与订单 → 购物车下单
+5. 首页「问问小禾」发送「减脂期午餐，预算 50 元」看 AI 回答
+6. 登录管理员 `panyitian / admin123` → 后台仪表盘 → 菜品/分类/用户/订单/评价管理
+7. 退出登录后直接打开 `/admin/index.html`，演示未登录会跳转登录页（鉴权拦截）
+
+### 如果老师要求「在线可访问且能登录下单」
+
+GitHub Pages 无法运行 Node 后端，需要把后端放到公网。两种做法：
+
+- **临时隧道（最快）**：本机后端运行时，用 Cloudflare Tunnel 之类的工具把 906 暴露成临时 https 地址，再把地址填进 `frontend/js/pan__config.js` 的 `apiBase`；演示结束隧道关闭即失效。
+- **长期托管**：按 [backend/DEPLOY.md](backend/DEPLOY.md) 部署到 Render + TiDB Cloud（免费，空闲 15 分钟会休眠）。
