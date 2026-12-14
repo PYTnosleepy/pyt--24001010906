@@ -209,3 +209,18 @@
 
 - 大模型：deepseek-flash
 - 产出与修改：参考 sweetgreen.com 的首页信息架构重做 `index.html`：新增顶部公告条、整屏三联轮播（大字标题 + 产品图 + 数据行 + 圆点/箭头/计数）、分类产品横向轨道（全部 / 沙拉 / 主食 / 汤品 / 果蔬汁 / 甜点）、深色「企业团餐 / 每日订阅」品牌带、AI 营养师对话区、三条坚持编号栏、邮箱订阅行；样式以 `.pan__page-home` 作用域追加到 `css/panyitian.css`，其他 7 个页面版式不受影响；同步重写 `js/pan__index.js`。
+
+---
+
+## 第 14 条
+
+- 时间：2026-12-14 16:50
+- 提示词全文：
+
+```
+（发送参考页截图）类似于这样
+参考页：https://pytnosleepy.github.io/pyt24001010906/site/index.html
+```
+
+- 大模型：deepseek-flash
+- 产出与修改：抓取参考页 HTML/CSS，按「胶囊导航 + 圆形主视觉（浮层标签）+ 今日推荐三卡 + 三栏理由 + 品牌故事卡 + 深色页脚」重做 `frontend/index.html`；配色改为参考页的 `#f7f4ec / #2f6b4f / #e3efe5`，圆角胶囊按钮与卡片阴影对齐；`css/panyitian.css` 中首页样式块整段重写并以 `.pan__page-home` 作用域隔离，其余 7 个页面不受影响；`js/pan__index.js` 改为渲染推荐卡（加入购物车）、Canvas 粒子与 AI 对话。

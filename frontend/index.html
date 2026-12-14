@@ -8,17 +8,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>轻禾 LightFood · 今天，吃点轻的</title>
-  <meta name="description" content="轻禾轻食餐馆：每日现备的能量沙拉、低卡主食与冷压果蔬汁，热量与营养素全部公开。">
+  <title>轻禾轻食 · 吃得轻盈，也吃得满足</title>
+  <meta name="description" content="轻禾轻食坚持当日直采、低温慢煮与少油少盐的配比，每一份餐都标注热量与蛋白质。">
   <link rel="icon" href="images/avatar-default.svg">
   <link rel="stylesheet" href="css/panyitian.css">
 </head>
 <body class="pan__page-home">
-  <div class="pan__notice">
-    <span>今日现备 · 15 分钟出餐 · 园区 3 公里内配送</span>
-    <a href="about.html">查看门店</a>
-  </div>
-
   <!-- 页头 -->
   <header class="pan__header">
     <div class="pan__container pan__header-inner">
@@ -26,18 +21,17 @@
         <span class="pan__logo-mark">
           <svg class="pan__icon pan__icon--lg"><use href="fonts/pan-icons.svg#pan-leaf"></use></svg>
         </span>
-        <span>轻禾<small>LIGHT&nbsp;FOOD</small></span>
+        <span>轻禾轻食<small>FRESH &amp; LIGHT</small></span>
       </a>
       <nav class="pan__nav">
         <a href="index.html" class="is-active">首页</a>
-        <a href="list.html">全部菜品</a>
+        <a href="list.html">菜单</a>
         <a href="about.html">品牌故事</a>
         <a href="search.html">搜索</a>
-        <a href="index.html#pan-ai">AI 营养师</a>
       </nav>
       <div class="pan__header-actions">
         <form class="pan__search" data-pan-search-form>
-          <svg class="pan__icon pan__icon--sm" style="color:#6f7469"><use href="fonts/pan-icons.svg#pan-search"></use></svg>
+          <svg class="pan__icon pan__icon--sm" style="color:#78877d"><use href="fonts/pan-icons.svg#pan-search"></use></svg>
           <input type="search" name="kw" placeholder="搜索菜品 / 食材" aria-label="搜索菜品">
           <button type="submit" aria-label="搜索">
             <svg class="pan__icon pan__icon--sm"><use href="fonts/pan-icons.svg#pan-arrow-right"></use></svg>
@@ -48,7 +42,7 @@
           <span class="pan__badge" data-pan-cart-count style="display:none">0</span>
         </button>
         <a class="pan__icon-btn" href="profile.html" aria-label="个人中心">
-          <svg class="pan__icon"><use href="fonts/pan-icons.svg#pan-heart"></use></svg>
+          <svg class="pan__icon"><use href="fonts/pan-icons.svg#pan-user"></use></svg>
         </a>
         <span data-pan-user-slot></span>
       </div>
@@ -56,173 +50,102 @@
   </header>
 
   <main>
-    <!-- 首屏：整屏轮播 -->
-    <section class="pan__home-hero" id="pan-home-hero">
+    <!-- 首屏 -->
+    <section class="pan__container pan__home-hero">
       <canvas class="pan__home-canvas" id="pan-home-canvas"></canvas>
-      <div class="pan__home-track" data-pan-track>
-        <article class="pan__home-slide">
-          <div class="pan__container pan__home-slide-inner">
-            <div class="pan__home-copy">
-              <span class="pan__home-kicker">Served fresh · 每日现备</span>
-              <h1>今天，<br>吃点轻的。</h1>
-              <p>十六道当天现做的轻食，热量、蛋白质与膳食纤维全部写在明面上。少油，但不等于少味道。</p>
-              <div class="pan__home-actions">
-                <a class="pan__home-btn" href="list.html">
-                  立即点单
-                  <svg class="pan__icon pan__icon--sm"><use href="fonts/pan-icons.svg#pan-arrow-right"></use></svg>
-                </a>
-                <a class="pan__home-link" href="#pan-home-menu">看今日菜单 →</a>
-              </div>
-              <div class="pan__home-meta">
-                <span><b>16</b> 道在售</span>
-                <span><b>4.8</b> 平均评分</span>
-                <span><b>15</b> 分钟出餐</span>
-              </div>
-            </div>
-            <figure class="pan__home-visual">
-              <img src="images/dish-01.svg" alt="牛油果鸡胸沙拉" width="400" height="300">
-              <figcaption>
-                <span class="pan__home-chip">招牌 · 320 kcal</span>
-                <span class="pan__home-chip-soft">蛋白质 28.5g</span>
-              </figcaption>
-            </figure>
-          </div>
-        </article>
-
-        <article class="pan__home-slide">
-          <div class="pan__container pan__home-slide-inner">
-            <div class="pan__home-copy">
-              <span class="pan__home-kicker">Heat &amp; serve · 低卡主食</span>
-              <h1>吃饱，<br>也可以很轻。</h1>
-              <p>糙米、藜麦配低温慢煮鸡胸，一份 430 千卡、蛋白质 34 克。工作日的中午，不用在饱腹和热量之间二选一。</p>
-              <div class="pan__home-actions">
-                <a class="pan__home-btn" href="list.html?categoryId=2">
-                  看看主食
-                  <svg class="pan__icon pan__icon--sm"><use href="fonts/pan-icons.svg#pan-arrow-right"></use></svg>
-                </a>
-                <a class="pan__home-link" href="detail.html?id=4">香煎鸡胸糙米饭 →</a>
-              </div>
-              <div class="pan__home-meta">
-                <span><b>6</b> 道主食</span>
-                <span><b>380–465</b> kcal</span>
-                <span><b>低 GI</b> 慢碳</span>
-              </div>
-            </div>
-            <figure class="pan__home-visual pan__home-visual--warm">
-              <img src="images/dish-04.svg" alt="香煎鸡胸糙米饭" width="400" height="300">
-              <figcaption>
-                <span class="pan__home-chip">工作餐 · 430 kcal</span>
-                <span class="pan__home-chip-soft">蛋白质 34.6g</span>
-              </figcaption>
-            </figure>
-          </div>
-        </article>
-
-        <article class="pan__home-slide">
-          <div class="pan__container pan__home-slide-inner">
-            <div class="pan__home-copy">
-              <span class="pan__home-kicker">Cold pressed · 冷压果蔬汁</span>
-              <h1>一杯，<br>把蔬菜喝掉。</h1>
-              <p>羽衣甘蓝、青苹果与黄瓜冷压榨汁，零添加糖与蜂蜜。冷藏保存 24 小时内喝完，维生素留得住。</p>
-              <div class="pan__home-actions">
-                <a class="pan__home-btn" href="list.html?categoryId=5">
-                  来一杯
-                  <svg class="pan__icon pan__icon--sm"><use href="fonts/pan-icons.svg#pan-arrow-right"></use></svg>
-                </a>
-                <a class="pan__home-link" href="detail.html?id=11">羽衣甘蓝苹果汁 →</a>
-              </div>
-              <div class="pan__home-meta">
-                <span><b>88</b> kcal / 杯</span>
-                <span><b>0</b> 添加糖</span>
-                <span><b>当日</b> 冷压</span>
-              </div>
-            </div>
-            <figure class="pan__home-visual pan__home-visual--green">
-              <img src="images/dish-11.svg" alt="羽衣甘蓝苹果汁" width="400" height="300">
-              <figcaption>
-                <span class="pan__home-chip">零添加 · 88 kcal</span>
-                <span class="pan__home-chip-soft">冷压工艺</span>
-              </figcaption>
-            </figure>
-          </div>
-        </article>
-      </div>
-
-      <div class="pan__container pan__home-hero-foot">
-        <div class="pan__home-dots" data-pan-dots></div>
-        <div class="pan__home-arrows">
-          <button data-pan-prev aria-label="上一张">
-            <svg class="pan__icon pan__icon--sm" style="transform:rotate(180deg)"><use href="fonts/pan-icons.svg#pan-arrow-right"></use></svg>
-          </button>
-          <button data-pan-next aria-label="下一张">
+      <div class="pan__home-hero-copy">
+        <span class="pan__home-pill">每日现做 · 全城 30 分钟达</span>
+        <h1>吃得<em>轻盈</em>，<br>也吃得满足。</h1>
+        <p class="pan__home-desc">轻禾轻食坚持当日直采、低温慢煮与少油少盐的配比。每一份餐都标注热量与蛋白质，让轻食不再是「吃不饱」的代名词。</p>
+        <div class="pan__home-cta">
+          <a class="pan__home-btn pan__home-btn--primary" href="list.html">
+            立即点单
             <svg class="pan__icon pan__icon--sm"><use href="fonts/pan-icons.svg#pan-arrow-right"></use></svg>
-          </button>
+          </a>
+          <a class="pan__home-btn pan__home-btn--ghost" href="#pan-story">了解轻禾</a>
         </div>
-        <span class="pan__home-counter"><b data-pan-counter>01</b> / 03</span>
+        <div class="pan__home-stats">
+          <div class="pan__home-stat"><b>16</b><span>道在售菜品</span></div>
+          <div class="pan__home-stat"><b>4.8<small>/ 5</small></b><span>平均好评</span></div>
+          <div class="pan__home-stat"><b>15<small>min</small></b><span>平均出餐</span></div>
+        </div>
       </div>
-    </section>
 
-    <!-- 本季菜单：分类切换 + 横向产品轨道 -->
-    <section class="pan__home-menu" id="pan-home-menu">
-      <div class="pan__container">
-        <header class="pan__home-head">
-          <div>
-            <span class="pan__home-kicker">Our menu · 本季菜单</span>
-            <h2>现在能点什么</h2>
-          </div>
-          <nav class="pan__home-tabs" id="pan-home-tabs">
-            <button class="is-active" data-pan-group="all">全部</button>
-            <button data-pan-group="salad">沙拉</button>
-            <button data-pan-group="staple">主食</button>
-            <button data-pan-group="soup">汤品</button>
-            <button data-pan-group="juice">果蔬汁</button>
-            <button data-pan-group="dessert">甜点</button>
-          </nav>
-        </header>
-
-        <div class="pan__home-rail" id="pan-home-rail">
-          <div class="pan__skeleton" style="min-height:360px"></div>
-          <div class="pan__skeleton" style="min-height:360px"></div>
-          <div class="pan__skeleton" style="min-height:360px"></div>
+      <div class="pan__home-art">
+        <div class="pan__home-plate">
+          <img src="images/dish-02.svg" alt="藜麦鲜虾能量碗" width="400" height="300">
         </div>
-
-        <div class="pan__home-more">
-          <a class="pan__home-link" href="list.html">查看全部 16 道菜品 →</a>
-          <span>热量与营养素来自后厨称重记录</span>
+        <div class="pan__home-badge pan__home-badge--one">
+          <svg class="pan__icon pan__icon--sm"><use href="fonts/pan-icons.svg#pan-star"></use></svg>
+          今日好评 98%
+        </div>
+        <div class="pan__home-badge pan__home-badge--two">
+          <svg class="pan__icon pan__icon--sm"><use href="fonts/pan-icons.svg#pan-sparkle"></use></svg>
+          12 款新品上架
         </div>
       </div>
     </section>
 
-    <!-- 企业 / 订阅 -->
-    <section class="pan__home-work">
-      <div class="pan__container pan__home-work-grid">
-        <div class="pan__home-work-copy">
-          <span class="pan__home-kicker" style="color:#cfe08f">Lightfood for work</span>
-          <h2>让整个团队<br>吃得轻一点</h2>
-          <p>从每周固定的团餐到临时加班餐，我们按人数配好热量与口味，送到工位上。园区内 3 公里最快 30 分钟。</p>
-          <div class="pan__home-work-links">
-            <a href="about.html">企业团餐 →</a>
-            <a href="about.html">每日订阅 →</a>
-          </div>
+    <!-- 今日推荐 -->
+    <section class="pan__container pan__home-picks">
+      <div class="pan__home-section-head">
+        <div>
+          <span class="pan__home-eyebrow">Today's picks</span>
+          <h2>今日推荐</h2>
         </div>
-        <figure class="pan__home-work-visual">
-          <img src="images/hero-01.svg" alt="轻禾团餐配送插画" width="640" height="560">
-        </figure>
+        <a class="pan__home-more-link" href="list.html">查看全部菜单 →</a>
+      </div>
+      <div class="pan__home-grid" id="pan-picks">
+        <div class="pan__skeleton" style="min-height:320px"></div>
+        <div class="pan__skeleton" style="min-height:320px"></div>
+        <div class="pan__skeleton" style="min-height:320px"></div>
+      </div>
+    </section>
+
+    <!-- 为什么选择 -->
+    <section class="pan__container pan__home-why">
+      <div class="pan__home-section-head">
+        <div>
+          <span class="pan__home-eyebrow">Why lightfood</span>
+          <h2>为什么选择轻禾</h2>
+        </div>
+      </div>
+      <div class="pan__home-features">
+        <article class="pan__home-feature">
+          <div class="pan__home-feature-icon">
+            <svg class="pan__icon pan__icon--lg"><use href="fonts/pan-icons.svg#pan-leaf"></use></svg>
+          </div>
+          <h3>当日直采</h3>
+          <p>蔬菜与水果清晨到店，当日未用完的食材全部处理，不隔夜、不速冻。</p>
+        </article>
+        <article class="pan__home-feature">
+          <div class="pan__home-feature-icon">
+            <svg class="pan__icon pan__icon--lg"><use href="fonts/pan-icons.svg#pan-fire"></use></svg>
+          </div>
+          <h3>低温慢煮</h3>
+          <p>鸡胸、牛肉采用 62℃ 低温慢煮，锁住水分，少油少盐也能有好口感。</p>
+        </article>
+        <article class="pan__home-feature">
+          <div class="pan__home-feature-icon">
+            <svg class="pan__icon pan__icon--lg"><use href="fonts/pan-icons.svg#pan-clock"></use></svg>
+          </div>
+          <h3>15 分钟出餐</h3>
+          <p>午休时间有限，下单后最快 15 分钟取餐，堂食与外带皆可。</p>
+        </article>
       </div>
     </section>
 
     <!-- AI 营养师 -->
-    <section class="pan__home-ai" id="pan-ai">
-      <div class="pan__container pan__home-ai-grid">
+    <section class="pan__container pan__home-ai" id="pan-ai">
+      <div class="pan__home-ai-card">
         <div>
-          <span class="pan__home-kicker">AI nutritionist · 小禾</span>
-          <h2>不知道点什么？<br>让小禾替你决定。</h2>
+          <span class="pan__home-eyebrow">AI nutritionist</span>
+          <h2>问问小禾，今天吃什么</h2>
           <p>告诉小禾你的预算、目标与忌口，它只从当季菜单里挑，回答里给出的热量与蛋白质都是真实数据。</p>
           <div class="pan__home-ai-tags">
             <span>训练后补蛋白</span>
             <span>预算 50 元</span>
             <span>素食可选</span>
-            <span>不吃香菜</span>
           </div>
         </div>
         <div class="pan__home-chat">
@@ -231,60 +154,32 @@
           </div>
           <form class="pan__ai-form" id="pan-ai-form">
             <input type="text" id="pan-ai-input" placeholder="例如：减脂期午餐，预算 50 元" autocomplete="off">
-            <button class="pan__home-btn pan__home-btn--sm" type="submit">
+            <button class="pan__home-btn pan__home-btn--primary pan__home-btn--sm" type="submit">
               发送
               <svg class="pan__icon pan__icon--sm"><use href="fonts/pan-icons.svg#pan-arrow-right"></use></svg>
             </button>
           </form>
-          <p class="pan__home-chat-note">由大模型驱动，密钥只保存在服务端</p>
         </div>
       </div>
     </section>
 
-    <!-- 坚持 -->
-    <section class="pan__home-story">
-      <div class="pan__container">
-        <header class="pan__home-head">
-          <div>
-            <span class="pan__home-kicker">How we cook · 我们的坚持</span>
-            <h2>轻，但不将就</h2>
-          </div>
-          <a class="pan__home-link" href="about.html">读品牌故事 →</a>
-        </header>
-        <div class="pan__home-pillars">
-          <article>
-            <span class="pan__home-num">01</span>
-            <h3>当天采购，当天售完</h3>
-            <p>蔬果清晨到店，肉类当天处理。售完即止，隔夜不再出餐。</p>
-          </article>
-          <article>
-            <span class="pan__home-num">02</span>
-            <h3>热量与营养素公开</h3>
-            <p>每道菜标注千卡、蛋白质、脂肪、碳水与纤维，来自称重记录而非估算。</p>
-          </article>
-          <article>
-            <span class="pan__home-num">03</span>
-            <h3>用味道换掉重油</h3>
-            <p>低温慢煮、香草与柑橘提味，少油少盐也能吃得下去。</p>
-          </article>
+    <!-- 品牌故事 -->
+    <section class="pan__container pan__home-story" id="pan-story">
+      <div class="pan__home-story-card">
+        <div class="pan__home-story-art">
+          <img src="images/hero-01.svg" alt="轻禾厨房插画" width="640" height="560">
         </div>
-      </div>
-    </section>
-
-    <!-- 通讯订阅 -->
-    <section class="pan__home-signup">
-      <div class="pan__container pan__home-signup-grid">
         <div>
-          <span class="pan__home-kicker">Newsletter</span>
-          <h2>加入轻禾通讯</h2>
-          <p>每周一封，新菜试吃、门店公告与营养小知识，不发广告。</p>
+          <span class="pan__home-eyebrow">Our story</span>
+          <h2>从一间 12 ㎡ 的小厨房开始</h2>
+          <p>2024 年冬天，三个不爱吃草的朋友决定做一件小事：让轻食真正好吃。我们跑遍本地农场确定供应，反复调整油醋汁配比，把每一份餐的热量写在菜单上。两年过去，轻禾从一间小厨房长成了软件园里的一家门店，但配比表还在每天手写更新。</p>
+          <ul class="pan__home-story-list">
+            <li>每份餐标注热量、蛋白质与膳食纤维</li>
+            <li>可循环餐盒，回收可抵 2 元</li>
+            <li>每周三上新，季节限定只做 4 周</li>
+          </ul>
+          <a class="pan__home-btn pan__home-btn--primary" href="about.html">看看本周菜单</a>
         </div>
-        <form class="pan__home-signup-form" id="pan-signup-form" novalidate>
-          <label for="pan-signup-email" class="pan__visually-hidden">邮箱地址</label>
-          <input type="email" id="pan-signup-email" placeholder="你的邮箱地址" autocomplete="email">
-          <button type="submit">订阅 →</button>
-          <span class="pan__home-signup-tip" id="pan-signup-tip"></span>
-        </form>
       </div>
     </section>
   </main>
@@ -296,9 +191,9 @@
         <div>
           <div class="pan__footer-brand">
             <svg class="pan__icon pan__icon--lg" style="color:#a8c66c"><use href="fonts/pan-icons.svg#pan-leaf"></use></svg>
-            轻禾 LightFood
+            轻禾轻食
           </div>
-          <p class="pan__footer-desc">大连软件园东路 12 号一层。每天 10:00–21:00，用一份热量可控的饭，把午休还给自己。</p>
+          <p class="pan__footer-desc">低卡不等于寡淡。当日直采、低温慢煮、热量透明，让每一餐都吃得明白。</p>
         </div>
         <div>
           <h5>逛一逛</h5>
@@ -319,12 +214,12 @@
           </ul>
         </div>
         <div>
-          <h5>联系我们</h5>
+          <h5>门店</h5>
           <ul>
-            <li><svg class="pan__icon pan__icon--sm"><use href="fonts/pan-icons.svg#pan-pin"></use></svg> 大连市软件园东路 12 号</li>
-            <li><svg class="pan__icon pan__icon--sm"><use href="fonts/pan-icons.svg#pan-phone"></use></svg> 0411-8888 0906</li>
-            <li><svg class="pan__icon pan__icon--sm"><use href="fonts/pan-icons.svg#pan-mail"></use></svg> hello@lightfood.cn</li>
-            <li><svg class="pan__icon pan__icon--sm"><use href="fonts/pan-icons.svg#pan-clock"></use></svg> 每日 10:00–21:00</li>
+            <li>软件园店 · 东路 12 号 1F</li>
+            <li>营业时间 10:00 – 21:00</li>
+            <li>客服电话 0411-8888 0906</li>
+            <li>邮箱 hello@lightfood.cn</li>
           </ul>
         </div>
       </div>
@@ -346,7 +241,7 @@
         <a href="admin/comment.html">评价管理</a>
       </div>
       <div class="pan__footer-bottom">
-        <span>© 2026 轻禾 LightFood · 高级网页设计 I 三级项目</span>
+        <span>© 2026 轻禾轻食 · 高级网页设计 I 三级项目</span>
         <span>潘一天 · 24001010906</span>
       </div>
     </div>
