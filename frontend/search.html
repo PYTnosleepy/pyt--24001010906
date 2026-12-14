@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<!--
+  姓名：潘一天 | 学号：24001010906 |
+  时间：2026-12-14 | 大模型：deepseek-flash
+  页面：搜索结果页
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>搜索 · 轻禾 LightFood</title>
+  <meta name="description" content="在轻禾菜单中搜索菜品与食材。">
+  <link rel="icon" href="images/avatar-default.svg">
+  <link rel="stylesheet" href="css/panyitian.css">
+</head>
+<body>
+  <header class="pan__header">
+    <div class="pan__container pan__header-inner">
+      <a class="pan__logo" href="index.html">
+        <span class="pan__logo-mark">
+          <svg class="pan__icon pan__icon--lg"><use href="fonts/pan-icons.svg#pan-leaf"></use></svg>
+        </span>
+        <span>轻禾<small>LIGHT&nbsp;FOOD</small></span>
+      </a>
+      <nav class="pan__nav">
+        <a href="index.html">首页</a>
+        <a href="list.html">全部菜品</a>
+        <a href="about.html">品牌故事</a>
+        <a href="search.html" class="is-active">搜索</a>
+        <a href="index.html#pan-ai">AI 营养师</a>
+      </nav>
+      <div class="pan__header-actions">
+        <form class="pan__search" data-pan-search-form>
+          <svg class="pan__icon pan__icon--sm" style="color:#6f7469"><use href="fonts/pan-icons.svg#pan-search"></use></svg>
+          <input type="search" name="kw" placeholder="搜索菜品 / 食材" aria-label="搜索菜品">
+          <button type="submit" aria-label="搜索">
+            <svg class="pan__icon pan__icon--sm"><use href="fonts/pan-icons.svg#pan-arrow-right"></use></svg>
+          </button>
+        </form>
+        <button class="pan__icon-btn" data-pan-cart-open aria-label="购物车">
+          <svg class="pan__icon"><use href="fonts/pan-icons.svg#pan-cart"></use></svg>
+          <span class="pan__badge" data-pan-cart-count style="display:none">0</span>
+        </button>
+        <a class="pan__icon-btn" href="profile.html" aria-label="个人中心">
+          <svg class="pan__icon"><use href="fonts/pan-icons.svg#pan-heart"></use></svg>
+        </a>
+        <span data-pan-user-slot></span>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="pan__search-hero">
+      <div class="pan__container">
+        <h1>搜索菜品</h1>
+        <p>输入菜名、食材或标签，例如「鸡胸」「柠檬」「高蛋白」。</p>
+        <form class="pan__search-big" id="pan-search-form">
+          <svg class="pan__icon" style="color:#6f7469"><use href="fonts/pan-icons.svg#pan-search"></use></svg>
+          <input type="search" id="pan-search-input" placeholder="今天想吃点什么？" autocomplete="off">
+          <button class="pan__btn pan__btn--primary pan__btn--sm" type="submit">搜索</button>
+        </form>
+        <div class="pan__history">
+          <span>搜索历史：</span>
+          <span id="pan-history-list" style="display:flex;gap:8px;flex-wrap:wrap"></span>
+          <button class="pan__btn pan__btn--text" id="pan-history-clear" style="font-size:12px">清空</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="pan__section pan__section--tight">
+      <div class="pan__container">
+        <div class="pan__toolbar">
+          <strong id="pan-search-count">输入关键词开始搜索</strong>
+          <span style="font-size:13px;color:#6f7469" id="pan-search-kw"></span>
+        </div>
+        <div class="pan__grid-4" id="pan-search-results">
+          <div class="pan__empty" style="grid-column:1/-1">还没有搜索内容，试试「沙拉」或「高蛋白」。</div>
+        </div>
+        <div class="pan__pager" id="pan-search-pager"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pan__footer">
+    <div class="pan__container">
+      <div class="pan__footer-grid">
+        <div>
+          <div class="pan__footer-brand">
+            <svg class="pan__icon pan__icon--lg" style="color:#a8c66c"><use href="fonts/pan-icons.svg#pan-leaf"></use></svg>
+            轻禾 LightFood
+          </div>
+          <p class="pan__footer-desc">大连软件园东路 12 号一层。每天 10:00–21:00，用一份热量可控的饭，把午休还给自己。</p>
+        </div>
+        <div>
+          <h5>逛一逛</h5>
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="list.html">全部菜品</a></li>
+            <li><a href="search.html">搜索</a></li>
+            <li><a href="about.html">品牌故事</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>我的</h5>
+          <ul>
+            <li><a href="login.html">登录</a></li>
+            <li><a href="register.html">注册</a></li>
+            <li><a href="profile.html">个人中心</a></li>
+            <li><a href="admin/index.html">后台管理</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>联系我们</h5>
+          <ul>
+            <li><svg class="pan__icon pan__icon--sm"><use href="fonts/pan-icons.svg#pan-pin"></use></svg> 大连市软件园东路 12 号</li>
+            <li><svg class="pan__icon pan__icon--sm"><use href="fonts/pan-icons.svg#pan-phone"></use></svg> 0411-8888 0906</li>
+            <li><svg class="pan__icon pan__icon--sm"><use href="fonts/pan-icons.svg#pan-mail"></use></svg> hello@lightfood.cn</li>
+            <li><svg class="pan__icon pan__icon--sm"><use href="fonts/pan-icons.svg#pan-clock"></use></svg> 每日 10:00–21:00</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pan__footer-bottom">
+        <span>© 2026 轻禾 LightFood · 高级网页设计 I 三级项目</span>
+        <span>潘一天 · 24001010906</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="pan__to-top" aria-label="回到顶部">
+    <svg class="pan__icon"><use href="fonts/pan-icons.svg#pan-arrow-up"></use></svg>
+  </button>
+
+  <script src="js/pan__common.js"></script>
+
+  <script src="js/pan__search.js"></script>
+</body>
+</html>
