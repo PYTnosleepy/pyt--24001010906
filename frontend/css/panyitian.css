@@ -7,24 +7,24 @@
 
 /* ========== 设计变量 ========== */
 :root {
-  --pan-ink: #23281f;
-  --pan-ink-soft: #3d4438;
-  --pan-muted: #6f7469;
-  --pan-green: #46653f;
-  --pan-green-2: #6f8f4e;
-  --pan-lime: #a8c66c;
-  --pan-lime-soft: #eaf1dd;
-  --pan-cream: #faf6ec;
-  --pan-cream-2: #f3ecdc;
+  --pan-ink: #1d2a23;
+  --pan-ink-soft: #33443a;
+  --pan-muted: #78877d;
+  --pan-green: #2f6b4f;
+  --pan-green-2: #2f6b4f;
+  --pan-lime: #88a893;
+  --pan-lime-soft: #e3efe5;
+  --pan-cream: #f7f4ec;
+  --pan-cream-2: #eef2e7;
   --pan-paper: #ffffff;
-  --pan-line: #e6e0d1;
-  --pan-accent: #d08a3e;
+  --pan-line: rgba(29, 42, 35, 0.12);
+  --pan-accent: #d98e3f;
   --pan-danger: #c2543f;
   --pan-radius: 18px;
   --pan-radius-sm: 10px;
-  --pan-shadow: 0 20px 45px -32px rgba(35, 40, 31, 0.55);
-  --pan-shadow-lg: 0 32px 70px -40px rgba(35, 40, 31, 0.55);
-  --pan-serif: "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --pan-shadow: 0 10px 26px rgba(29, 42, 35, 0.06);
+  --pan-shadow-lg: 0 18px 40px rgba(29, 42, 35, 0.10);
+  --pan-serif: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
   --pan-sans: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Source Han Sans SC", system-ui, sans-serif;
 }
 
@@ -78,15 +78,15 @@ button { cursor: pointer; border: none; background: none; }
   position: sticky;
   top: 0;
   z-index: 60;
-  background: rgba(250, 246, 236, 0.86);
-  backdrop-filter: blur(14px);
+  background: rgba(247, 244, 236, 0.86);
+  backdrop-filter: saturate(1.6) blur(14px);
   border-bottom: 1px solid transparent;
   transition: box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease;
 }
 .pan__header.is-stuck {
   box-shadow: 0 12px 30px -26px rgba(35, 40, 31, 0.7);
   border-bottom-color: var(--pan-line);
-  background: rgba(250, 246, 236, 0.96);
+  background: rgba(247, 244, 236, 0.96);
 }
 .pan__header-inner {
   display: flex;
@@ -108,7 +108,7 @@ button { cursor: pointer; border: none; background: none; }
 .pan__logo-mark {
   width: 40px; height: 40px;
   border-radius: 12px;
-  background: linear-gradient(140deg, var(--pan-green-2), var(--pan-green));
+  background: #23513c;
   color: #fff;
   display: grid;
   place-items: center;
@@ -128,31 +128,20 @@ button { cursor: pointer; border: none; background: none; }
 .pan__nav {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 2px;
   margin-left: 10px;
 }
 .pan__nav a {
   position: relative;
   padding: 8px 14px;
   border-radius: 999px;
-  color: var(--pan-ink-soft);
-  font-size: 15px;
+  color: #4b5a51;
+  font-size: 14px;
   transition: color 0.25s ease, background 0.25s ease;
 }
-.pan__nav a::after {
-  content: "";
-  position: absolute;
-  left: 50%; bottom: 2px;
-  width: 0; height: 2px;
-  border-radius: 2px;
-  background: var(--pan-green-2);
-  transform: translateX(-50%);
-  transition: width 0.28s ease;
-}
-.pan__nav a:hover { color: var(--pan-green); background: rgba(168, 198, 108, 0.14); }
-.pan__nav a:hover::after,
-.pan__nav a.is-active::after { width: 18px; }
-.pan__nav a.is-active { color: var(--pan-green); font-weight: 600; }
+.pan__nav a::after { display: none; }
+.pan__nav a:hover { color: var(--pan-green); background: rgba(47, 107, 79, 0.08); }
+.pan__nav a.is-active { background: var(--pan-lime-soft); color: #23513c; font-weight: 600; }
 
 .pan__header-actions {
   margin-left: auto;
@@ -237,7 +226,7 @@ button { cursor: pointer; border: none; background: none; }
 .pan__btn--primary {
   background: var(--pan-green);
   color: #fff;
-  box-shadow: 0 16px 30px -22px rgba(70, 101, 63, 0.95);
+  box-shadow: 0 10px 24px rgba(47, 107, 79, 0.28);
 }
 .pan__btn--primary:hover { background: var(--pan-green-2); transform: translateY(-2px); }
 .pan__btn--ghost {
@@ -280,9 +269,9 @@ button { cursor: pointer; border: none; background: none; }
 .pan__title {
   font-family: var(--pan-serif);
   font-size: 40px;
-  line-height: 1.28;
-  letter-spacing: 1px;
-  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  font-weight: 700;
   color: var(--pan-ink);
 }
 .pan__title em { font-style: normal; color: var(--pan-green-2); }
@@ -425,15 +414,15 @@ button { cursor: pointer; border: none; background: none; }
 
 .pan__card {
   background: var(--pan-paper);
-  border: 1px solid var(--pan-line);
+  border: 1px solid transparent;
   border-radius: var(--pan-radius);
+  box-shadow: var(--pan-shadow);
   overflow: hidden;
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  transition: transform 0.24s ease, box-shadow 0.24s ease;
 }
 .pan__card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-4px);
   box-shadow: var(--pan-shadow-lg);
-  border-color: rgba(111, 143, 78, 0.45);
 }
 .pan__card-media {
   position: relative;
@@ -457,7 +446,7 @@ button { cursor: pointer; border: none; background: none; }
   justify-content: space-between;
   gap: 10px;
 }
-.pan__card-title span { font-family: var(--pan-sans); font-size: 16px; color: var(--pan-accent); font-weight: 600; }
+.pan__card-title span { font-family: var(--pan-sans); font-size: 16px; color: var(--pan-green); font-weight: 700; }
 .pan__card-desc {
   margin-top: 6px;
   font-size: 13px;
@@ -647,7 +636,7 @@ button { cursor: pointer; border: none; background: none; }
 /* ========== 页脚 ========== */
 .pan__footer {
   margin-top: 60px;
-  background: #2c3527;
+  background: #1d2a23;
   color: rgba(255, 255, 255, 0.76);
   padding: 56px 0 26px;
 }
@@ -689,7 +678,7 @@ button { cursor: pointer; border: none; background: none; }
 /* ========== 通用页面头 ========== */
 .pan__page-head {
   padding: 46px 0 30px;
-  background: linear-gradient(180deg, #f2f6e8, var(--pan-cream));
+  background: transparent;
   border-bottom: 1px solid var(--pan-line);
 }
 .pan__breadcrumb { display: flex; gap: 8px; font-size: 13px; color: var(--pan-muted); margin-bottom: 12px; }
@@ -811,7 +800,7 @@ button { cursor: pointer; border: none; background: none; }
   gap: 14px;
   margin: 22px 0 18px;
 }
-.pan__price { font-family: var(--pan-serif); font-size: 34px; color: var(--pan-accent); font-weight: 600; }
+.pan__price { font-family: var(--pan-serif); font-size: 34px; color: var(--pan-green); font-weight: 700; }
 .pan__price small { font-size: 15px; }
 .pan__rating { display: flex; align-items: center; gap: 6px; color: var(--pan-accent); font-size: 14px; }
 .pan__tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
@@ -909,7 +898,7 @@ button { cursor: pointer; border: none; background: none; }
 }
 .pan__auth-art {
   position: relative;
-  background: linear-gradient(150deg, #3d5836, #6f8f4e);
+  background: linear-gradient(150deg, #23513c, #2f6b4f);
   color: #fff;
   padding: 64px;
   display: flex;
@@ -1028,7 +1017,7 @@ button { cursor: pointer; border: none; background: none; }
 .pan__order-items { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
 .pan__order-items li { display: flex; justify-content: space-between; font-size: 14px; }
 .pan__order-total { margin-top: 12px; text-align: right; font-size: 14px; }
-.pan__order-total b { color: var(--pan-accent); font-size: 18px; }
+.pan__order-total b { color: var(--pan-green); font-size: 18px; }
 
 /* ========== 关于页 ========== */
 .pan__about-hero {
