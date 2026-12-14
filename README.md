@@ -282,5 +282,5 @@ node app.js
 
 GitHub Pages 无法运行 Node 后端，需要把后端放到公网。两种做法：
 
-- **临时隧道（最快）**：本机后端运行时，用 Cloudflare Tunnel 之类的工具把 906 暴露成临时 https 地址，再把地址填进 `frontend/js/pan__config.js` 的 `apiBase`；演示结束隧道关闭即失效。
+- **临时隧道（最快）**：双击根目录 `start-tunnel.bat`，脚本会用 OpenSSH 把本机 906 映射成临时 https 地址（serveo），自动写入 `frontend/js/pan__config.js` 的 `apiBase` 并推送，GitHub Pages 约 1 分钟后即可登录/下单/AI；保持窗口开启，关闭即断开。本地 `localhost:906` 不受影响。
 - **长期托管**：按 [backend/DEPLOY.md](backend/DEPLOY.md) 部署到 Render + TiDB Cloud（免费，空闲 15 分钟会休眠）。

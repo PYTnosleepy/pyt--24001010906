@@ -12,3 +12,13 @@ backend/.env
 Thumbs.db
 .vscode/
 .idea/
+
+# 临时隧道与本地工具
+_tunnel.log
+_tunnel.err
+_tunnel_pid.txt
+_serveo.log
+_serveo.err
+_pinggy.log
+_pinggy.err
+tools/

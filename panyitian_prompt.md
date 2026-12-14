@@ -309,3 +309,18 @@ https://zeabur.com停运了
 
 - 大模型：deepseek-flash
 - 产出与修改：新增根目录 `start-demo.bat` 一键启动脚本（检查 MySQL84、自动安装依赖、启动 906 端口后端并打开浏览器）；README 增加「快速演示」章节（一键/手动启动、演示账号、3 分钟演示脚本、临时隧道与长期托管两种在线方案）；确认 MySQL84 服务为开机自启。
+
+
+---
+
+## 第 21 条
+
+- 时间：2026-12-14 17:45
+- 提示词全文：
+
+`
+可以（配置临时公网隧道，让 GitHub Pages 演示时也能登录下单）
+`
+
+- 大模型：deepseek-flash
+- 产出与修改：通过 OpenSSH 反向隧道（serveo.net）把本机 906 映射为 https 临时地址并验证公网 /api/health、/api/dish/list、/api/user/login、/api/ai/chat 均返回成功；`pan__config.js` 写入隧道地址，`pan__common.js` 调整 apiBase 仅对非本机页面生效（本地仍走 906）；新增 `start-tunnel.bat` / `start-tunnel.ps1` 一键重启隧道并自动推送配置；`.gitignore` 忽略隧道日志。
