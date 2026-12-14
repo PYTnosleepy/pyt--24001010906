@@ -267,3 +267,17 @@ https://pytnosleepy.github.io/pyt--24001010906/
 
 - 大模型：deepseek-flash
 - 产出与修改：后端改造为云就绪（`PORT` 环境变量、监听 `0.0.0.0`、`GET /api/health`、`DB_SSL`、`CORS_ORIGIN`）；新增 `backend/.env.example`、`backend/Dockerfile`、`backend/.dockerignore`、根目录 `render.yaml` 与 `backend/DEPLOY.md`（Zeabur / Render+TiDB / Railway 三种方案）；前端新增 `pan__config.js` 部署配置，`pan__common.js` 优先读取 `apiBase`，配置后 GitHub Pages 走公网后端；README 补充云端部署说明。
+
+---
+
+## 第 18 条
+
+- 时间：2026-12-14 17:10
+- 提示词全文：
+
+```
+A（选择 Zeabur 方案）
+```
+
+- 大模型：deepseek-flash
+- 产出与修改：新增 `backend/scripts/initDb.js` 与 `npm run init-db`（云端一键建库建表 + 测试数据，支持 SSL，已修复 SQL 文件 BOM 导致的执行失败）；新增 `backend/zbpack.json`；DEPLOY.md 的 Zeabur 章节补充 MySQL 变量映射（`` 等）与在服务终端执行 `npm run init-db` 的步骤。

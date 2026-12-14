@@ -21,18 +21,25 @@
 1. 用 GitHub 账号登录 <https://zeabur.com>，新建 Project。
 2. 项目里点 **Add Service → Git**，选择 `PYTnosleepy/pyt--24001010906` 仓库；根目录填 `backend`。
 3. 同一项目里点 **Add Service → Marketplace → MySQL**，创建后复制它的 `Host / Port / User / Password / Database`。
-4. 进入 Node 服务 → Variables，填入：
+4. 进入 Node 服务 → Variables，按 Zeabur MySQL 模板提供的变量做映射（Zeabur 支持 `${变量名}` 引用）：
 
    ```
-   DB_USER / DB_PASSWORD / DB_HOST / DB_PORT / DB_NAME=pan_lightfood
+   DB_HOST=${MYSQL_HOST}
+   DB_PORT=${MYSQL_PORT}
+   DB_USER=${MYSQL_USERNAME}
+   DB_PASSWORD=${MYSQL_PASSWORD}
+   DB_NAME=pan_lightfood
    DB_SSL=false
    JWT_SECRET=<随机长串>
    AI_BASE_URL=https://api.siliconflow.cn/v1
    AI_MODEL=deepseek-ai/DeepSeek-V3
    AI_API_KEY=<你的密钥>
+   CORS_ORIGIN=*
    ```
 
-5. 在 MySQL 服务里执行 `backend/sql/pan_lightfood.sql`（可用平台自带终端或 mysql 客户端导入）。
+   （变量名以 Marketplace 里 MySQL 服务的 Variables 实际值为准。）
+
+5. 等 Node 服务部署完成后，在 Node 服务 → Terminal 里执行 `npm run init-db`，自动建库、建表并写入测试数据（脚本会 DROP 并重建 `pan_lightfood`）。
 6. Node 服务 → Networking → Generate Domain，得到形如 `https://xxx.zeabur.app` 的地址。
 7. 打开 `https://xxx.zeabur.app/api/health` 确认返回 `{"code":0,...}`。
 8. 把地址填进 `frontend/js/pan__config.js` 的 `apiBase`（不带末尾斜杠），提交并 push 即可。
