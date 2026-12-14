@@ -1,0 +1,36 @@
+# 姓名：潘一天 | 学号：24001010906 | 时间：2026-12-14 | 大模型：deepseek-flash
+# Render Blueprint：Node 后端（lib 目录 = backend/）
+services:
+  - type: web
+    name: pan-lightfood-api
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm install
+    startCommand: node app.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "3306"
+      - key: DB_NAME
+        value: pan_lightfood
+      - key: DB_SSL
+        value: "true"
+      - key: DB_SSL_REJECT_UNAUTHORIZED
+        value: "true"
+      - key: JWT_SECRET
+        sync: false
+      - key: AI_BASE_URL
+        value: https://api.siliconflow.cn/v1
+      - key: AI_MODEL
+        value: deepseek-ai/DeepSeek-V3
+      - key: AI_API_KEY
+        sync: false
+      - key: CORS_ORIGIN
+        value: "*"

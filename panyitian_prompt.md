@@ -253,3 +253,17 @@ https://pytnosleepy.github.io/pyt--24001010906/
 
 - 大模型：deepseek-flash
 - 产出与修改：新增根目录 `index.html`（自动跳转到 `frontend/index.html`）与 `.nojekyll`，解决 Pages 无首页时渲染 README 的问题；新增 `frontend/js/pan__fallback.js`（由 MySQL 导出的分类、菜品、评价、品牌内容数据），并在 `pan__common.js` 中增加静态托管判断：GitHub Pages 等纯静态环境下只读接口走本地数据，登录/下单/后台提示需本地后端；README 补充「GitHub Pages 静态演示」说明。
+
+---
+
+## 第 17 条
+
+- 时间：2026-12-14 17:02
+- 提示词全文：
+
+```
+让 GitHub Pages 上的站也能登录/下单/AI：把 backend/ 部署到免费公网平台（Render、Railway 或 Zeabur），再为这些平台配置 MySQL
+```
+
+- 大模型：deepseek-flash
+- 产出与修改：后端改造为云就绪（`PORT` 环境变量、监听 `0.0.0.0`、`GET /api/health`、`DB_SSL`、`CORS_ORIGIN`）；新增 `backend/.env.example`、`backend/Dockerfile`、`backend/.dockerignore`、根目录 `render.yaml` 与 `backend/DEPLOY.md`（Zeabur / Render+TiDB / Railway 三种方案）；前端新增 `pan__config.js` 部署配置，`pan__common.js` 优先读取 `apiBase`，配置后 GitHub Pages 走公网后端；README 补充云端部署说明。

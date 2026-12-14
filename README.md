@@ -214,3 +214,25 @@ node app.js
 - 登录、注册、收藏、下单、后台管理与 AI 营养师依赖后端接口，在 Pages 上会提示「静态演示环境」，完整功能请按第四节在本地启动 Node 服务。
 
 访问地址：<https://pytnosleepy.github.io/pyt--24001010906/>
+
+---
+
+## 九、云端部署（让 GitHub Pages 也能登录 / 下单 / AI）
+
+ackend/ 已改造为可直接部署到免费平台：
+
+- 端口读取 `PORT` 环境变量，监听 `0.0.0.0`
+- 新增 `GET /api/health` 健康检查（返回数据库状态）
+- 数据库支持 SSL：`DB_SSL=true`（TiDB Cloud / Aiven 等）
+- CORS 默认 `*`，可用 `CORS_ORIGIN` 指定
+- 提供 `backend/Dockerfile`、`backend/.env.example`、`render.yaml`
+
+前端通过 `frontend/js/pan__config.js` 指定后端地址：
+
+```js
+window.PAN_CONFIG = { apiBase: 'https://你的后端地址' };
+```
+
+`apiBase` 为空时仍按本地 906 端口 / GitHub Pages 静态演示运行；填写后前端会请求该地址的 `/api`，登录、注册、收藏、下单、后台与 AI 全部可用。
+
+详细的平台操作步骤（Zeabur 一站部署 / Render + TiDB Cloud / Railway）见 [backend/DEPLOY.md](backend/DEPLOY.md)。

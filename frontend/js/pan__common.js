@@ -13,10 +13,13 @@
 
   /* 接口地址：后端 906 端口同源访问；用 Live Server 预览时自动指向 906 */
   PAN.API_BASE = (function () {
+    var custom = window.PAN_CONFIG && window.PAN_CONFIG.apiBase;
+    if (custom) return String(custom).replace(/\/+$/, '') + '/api';
     if (location.protocol === 'file:') return 'http://localhost:906/api';
     if (location.port === '906' || location.port === '') return '/api';
     return location.protocol + '//' + location.hostname + ':906/api';
   })();
+  PAN.API_CUSTOM = !!(window.PAN_CONFIG && window.PAN_CONFIG.apiBase);
 
   PAN.TOKEN_KEY = 'pan__token';
   PAN.USER_KEY = 'pan__user';
@@ -147,7 +150,7 @@
    * @param {string} path 例如 /dish/list?page=1
    * @param {object} options { method, body, needAuth, silent }
    */
-  var PAN_STATIC_HOST = /\.github\.io$/i.test(location.hostname);
+  var PAN_STATIC_HOST = !PAN.API_CUSTOM && /\.github\.io$/i.test(location.hostname);
 
   PAN.request = function (path, options) {
     var opt = options || {};

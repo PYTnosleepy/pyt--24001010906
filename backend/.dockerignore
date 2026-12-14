@@ -1,0 +1,4 @@
+# 姓名：潘一天 | 学号：24001010906 | 时间：2026-12-14 | 大模型：deepseek-flash
+node_modules
+.env
+*.log
