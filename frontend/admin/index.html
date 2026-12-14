@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<!--
+  姓名：潘一天 | 学号：24001010906 |
+  时间：2026-12-14 | 大模型：deepseek-flash
+  页面：后台 - 仪表盘
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>仪表盘 · 轻禾后台</title>
+  <link rel="icon" href="../images/avatar-default.svg">
+  <link rel="stylesheet" href="../css/panyitian.css">
+</head>
+<body>
+  <div class="pan__admin">
+    <aside class="pan__admin-side">
+      <div class="pan__admin-brand">
+        <svg class="pan__icon pan__icon--lg" style="color:#a8c66c"><use href="../fonts/pan-icons.svg#pan-leaf"></use></svg>
+        轻禾后台
+      </div>
+      <a class="pan__admin-link is-active" href="index.html"><svg class="pan__icon pan__icon--sm"><use href="../fonts/pan-icons.svg#pan-chart"></use></svg> 仪表盘</a>
+      <a class="pan__admin-link" href="dish.html"><svg class="pan__icon pan__icon--sm"><use href="../fonts/pan-icons.svg#pan-bowl"></use></svg> 菜品管理</a>
+      <a class="pan__admin-link" href="category.html"><svg class="pan__icon pan__icon--sm"><use href="../fonts/pan-icons.svg#pan-leaf"></use></svg> 分类管理</a>
+      <a class="pan__admin-link" href="user.html"><svg class="pan__icon pan__icon--sm"><use href="../fonts/pan-icons.svg#pan-user"></use></svg> 用户管理</a>
+      <a class="pan__admin-link" href="order.html"><svg class="pan__icon pan__icon--sm"><use href="../fonts/pan-icons.svg#pan-cart"></use></svg> 订单管理</a>
+      <a class="pan__admin-link" href="comment.html"><svg class="pan__icon pan__icon--sm"><use href="../fonts/pan-icons.svg#pan-star"></use></svg> 评价管理</a>
+      <div style="margin-top:auto;padding-top:16px;border-top:1px solid rgba(255,255,255,.12)">
+        <a class="pan__admin-link" href="../index.html">
+          <svg class="pan__icon pan__icon--sm"><use href="../fonts/pan-icons.svg#pan-arrow-right"></use></svg> 返回前台
+        </a>
+        <button class="pan__admin-link" data-pan-admin-logout style="width:100%;text-align:left">
+          <svg class="pan__icon pan__icon--sm"><use href="../fonts/pan-icons.svg#pan-close"></use></svg> 退出登录
+        </button>
+      </div>
+    </aside>
+    <main class="pan__admin-main">
+      <div class="pan__admin-top">
+        <div>
+          <h2>仪表盘</h2>
+          <p style="font-size:13px;color:#6f7469">图表与指标均来自 <code>/api/admin/stat/overview</code> 的实时统计，不使用静态数据。</p>
+        </div>
+        <button class="pan__btn pan__btn--ghost pan__btn--sm" id="pan-refresh">刷新数据</button>
+      </div>
+
+      <div class="pan__stat-grid">
+        <div class="pan__stat"><span>总营业额（元）</span><b data-pan-stat="amount">—</b></div>
+        <div class="pan__stat"><span>订单总数</span><b data-pan-stat="orders">—</b></div>
+        <div class="pan__stat"><span>在售菜品</span><b data-pan-stat="dishes">—</b></div>
+        <div class="pan__stat"><span>注册用户</span><b data-pan-stat="users">—</b></div>
+      </div>
+
+      <div class="pan__chart-grid">
+        <div class="pan__chart-card">
+          <h4>近 7 天订单趋势</h4>
+          <p>按日统计订单数量与营业额</p>
+          <div class="pan__chart" id="pan-chart-daily"></div>
+        </div>
+        <div class="pan__chart-card">
+          <h4>分类销量占比</h4>
+          <p>各分类累计销量分布</p>
+          <div class="pan__chart" id="pan-chart-category"></div>
+        </div>
+      </div>
+
+      <div class="pan__table-card">
+        <div class="pan__table-tools">
+          <div><h4 style="font-size:16px">最新订单</h4>
+            <p style="font-size:12px;color:#6f7469">最近 5 笔订单</p>
+          </div>
+          <a class="pan__btn pan__btn--ghost pan__btn--sm" href="order.html">查看全部订单</a>
+        </div>
+        <table class="pan__table">
+          <thead>
+            <tr><th>订单号</th><th>用户</th><th>金额</th><th>件数</th><th>状态</th><th>下单时间</th></tr>
+          </thead>
+          <tbody id="pan-recent-orders">
+            <tr><td colspan="6">加载中…</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </main>
+  </div>
+  <script src="../js/echarts.min.js"></script>
+  <script src="../js/pan__common.js"></script>
+  <script src="../js/pan__admin.js"></script>
+  <script src="../js/pan__admin_dashboard.js"></script>
+</body>
+</html>

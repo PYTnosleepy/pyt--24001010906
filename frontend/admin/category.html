@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!--
+  姓名：潘一天 | 学号：24001010906 |
+  时间：2026-12-14 | 大模型：deepseek-flash
+  页面：后台 - 分类管理
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>分类管理 · 轻禾后台</title>
+  <link rel="icon" href="../images/avatar-default.svg">
+  <link rel="stylesheet" href="../css/panyitian.css">
+</head>
+<body>
+  <div class="pan__admin">
+    <aside class="pan__admin-side">
+      <div class="pan__admin-brand">
+        <svg class="pan__icon pan__icon--lg" style="color:#a8c66c"><use href="../fonts/pan-icons.svg#pan-leaf"></use></svg>
+        轻禾后台
+      </div>
+      <a class="pan__admin-link" href="index.html"><svg class="pan__icon pan__icon--sm"><use href="../fonts/pan-icons.svg#pan-chart"></use></svg> 仪表盘</a>
+      <a class="pan__admin-link" href="dish.html"><svg class="pan__icon pan__icon--sm"><use href="../fonts/pan-icons.svg#pan-bowl"></use></svg> 菜品管理</a>
+      <a class="pan__admin-link is-active" href="category.html"><svg class="pan__icon pan__icon--sm"><use href="../fonts/pan-icons.svg#pan-leaf"></use></svg> 分类管理</a>
+      <a class="pan__admin-link" href="user.html"><svg class="pan__icon pan__icon--sm"><use href="../fonts/pan-icons.svg#pan-user"></use></svg> 用户管理</a>
+      <a class="pan__admin-link" href="order.html"><svg class="pan__icon pan__icon--sm"><use href="../fonts/pan-icons.svg#pan-cart"></use></svg> 订单管理</a>
+      <a class="pan__admin-link" href="comment.html"><svg class="pan__icon pan__icon--sm"><use href="../fonts/pan-icons.svg#pan-star"></use></svg> 评价管理</a>
+      <div style="margin-top:auto;padding-top:16px;border-top:1px solid rgba(255,255,255,.12)">
+        <a class="pan__admin-link" href="../index.html">
+          <svg class="pan__icon pan__icon--sm"><use href="../fonts/pan-icons.svg#pan-arrow-right"></use></svg> 返回前台
+        </a>
+        <button class="pan__admin-link" data-pan-admin-logout style="width:100%;text-align:left">
+          <svg class="pan__icon pan__icon--sm"><use href="../fonts/pan-icons.svg#pan-close"></use></svg> 退出登录
+        </button>
+      </div>
+    </aside>
+    <main class="pan__admin-main">
+      <div class="pan__admin-top">
+        <div>
+          <h2>分类管理</h2>
+          <p style="font-size:13px;color:#6f7469">分类用于前台导航与筛选，删除前需先移除该分类下的菜品。</p>
+        </div>
+        <button class="pan__btn pan__btn--primary pan__btn--sm" id="pan-add-category">新增分类</button>
+      </div>
+
+      <div class="pan__table-card">
+        <div class="pan__table-tools">
+          <form class="pan__search" id="pan-category-search">
+            <svg class="pan__icon pan__icon--sm" style="color:#6f7469"><use href="../fonts/pan-icons.svg#pan-search"></use></svg>
+            <input type="search" placeholder="搜索分类名称">
+            <button type="submit" aria-label="搜索">
+              <svg class="pan__icon pan__icon--sm"><use href="../fonts/pan-icons.svg#pan-arrow-right"></use></svg>
+            </button>
+          </form>
+          <span style="font-size:13px;color:#6f7469" id="pan-category-total"></span>
+        </div>
+        <table class="pan__table">
+          <thead>
+            <tr><th>ID</th><th>分类名称</th><th>标识</th><th>简介</th><th>排序</th><th>菜品数</th><th>状态</th><th>操作</th></tr>
+          </thead>
+          <tbody id="pan-category-tbody">
+            <tr><td colspan="8">加载中…</td></tr>
+          </tbody>
+        </table>
+        <div class="pan__pager" id="pan-category-pager"></div>
+      </div>
+
+    </main>
+  </div>
+  <script src="../js/echarts.min.js"></script>
+  <script src="../js/pan__common.js"></script>
+  <script src="../js/pan__admin.js"></script>
+  <script src="../js/pan__admin_category.js"></script>
+</body>
+</html>
