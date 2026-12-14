@@ -1,0 +1,14 @@
+# 依赖与临时文件
+node_modules/
+_tmp/
+*.log
+
+# 环境变量（数据库凭据、大模型密钥不提交）
+.env
+backend/.env
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
