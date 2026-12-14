@@ -1,0 +1,26 @@
+{
+  "name": "pan-lightfood-backend",
+  "version": "1.0.0",
+  "description": "轻食餐馆「轻禾」网站后端（Node.js + Express + MySQL）",
+  "main": "app.js",
+  "private": true,
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node app.js"
+  },
+  "keywords": [
+    "express",
+    "mysql",
+    "lightfood"
+  ],
+  "author": "潘一天",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.26.6"
+  }
+}
