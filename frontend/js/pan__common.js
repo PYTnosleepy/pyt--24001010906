@@ -61,16 +61,112 @@
     }
   };
 
+  /* ---------- 纯静态环境兜底（GitHub Pages 等无后端时使用本地导出的数据） ---------- */
+  function tryFallback(path, opt) {
+    if (!window.PAN_FALLBACK) return null;
+    if (opt && opt.method && opt.method !== 'GET') return null;
+    if (opt && opt.needAuth) return null;
+    return PAN.fallback.resolve(path);
+  }
+
+  PAN.fallback = {
+    resolve: function (rawPath) {
+      var FB = window.PAN_FALLBACK;
+      if (!FB) return null;
+      var parts = String(rawPath).split('?');
+      var route = parts[0];
+      var query = {};
+      new URLSearchParams(parts[1] || '').forEach(function (value, key) { query[key] = value; });
+      var page = Math.max(1, Number(query.page) || 1);
+      var size = Math.min(100, Math.max(1, Number(query.size) || 8));
+      var dishes = FB.dishes || [];
+      var publicDishes = dishes.filter(function (d) { return Number(d.status) === 1; });
+
+      function keywordFilter(list, kw) {
+        var k = String(kw || '').toLowerCase();
+        return list.filter(function (d) {
+          return [d.name, d.tags, d.summary, d.ingredients, d.categoryName].join(' ').toLowerCase().indexOf(k) > -1;
+        });
+      }
+
+      if (route === '/category/list') return { list: FB.categories || [] };
+
+      if (route === '/dish/list') {
+        var list = publicDishes.slice();
+        if (query.categoryId) list = list.filter(function (d) { return String(d.categoryId) === String(query.categoryId); });
+        if (query.kw) list = keywordFilter(list, query.kw);
+        return { total: list.length, page: page, size: size, list: list.slice((page - 1) * size, page * size) };
+      }
+
+      if (route === '/dish/search') {
+        var kw = query.kw || '';
+        if (!kw) return { total: 0, list: [], page: page, size: size };
+        var found = keywordFilter(publicDishes, kw).sort(function (a, b) { return b.sales - a.sales; });
+        return { total: found.length, page: page, size: size, list: found.slice((page - 1) * size, page * size) };
+      }
+
+      if (route === '/dish/recommend') {
+        var limit = Math.min(12, Number(query.limit) || 6);
+        return { list: publicDishes.filter(function (d) { return Number(d.isRecommend) === 1; })
+          .sort(function (a, b) { return b.sales - a.sales; }).slice(0, limit) };
+      }
+
+      if (route === '/dish/detail') {
+        var id = Number(query.id);
+        var dish = dishes.filter(function (d) { return d.id === id; })[0];
+        if (!dish) return null;
+        var related = publicDishes.filter(function (d) { return d.categoryId === dish.categoryId && d.id !== dish.id; })
+          .sort(function (a, b) { return b.sales - a.sales; }).slice(0, 3);
+        var comments = (FB.comments || []).filter(function (c) { return c.dishId === dish.id; });
+        return { dish: dish, related: related, comments: comments, commentCount: comments.length };
+      }
+
+      if (route === '/comment/list') {
+        var dishId = Number(query.dishId);
+        return { list: (FB.comments || []).filter(function (c) { return c.dishId === dishId; }) };
+      }
+
+      if (route === '/article/list') {
+        var articles = FB.articles || [];
+        if (query.category) articles = articles.filter(function (a) { return a.category === query.category; });
+        return { list: articles };
+      }
+
+      if (route === '/article/detail') {
+        var aid = Number(query.id);
+        var article = (FB.articles || []).filter(function (a) { return a.id === aid; })[0];
+        return article ? { article: article } : null;
+      }
+
+      return null;
+    }
+  };
+
   /* ---------- 统一请求 ---------- */
   /**
    * @param {string} path 例如 /dish/list?page=1
    * @param {object} options { method, body, needAuth, silent }
    */
+  var PAN_STATIC_HOST = /\.github\.io$/i.test(location.hostname);
+
   PAN.request = function (path, options) {
     var opt = options || {};
     var headers = { 'Content-Type': 'application/json' };
     var token = PAN.auth.getToken();
     if (token) headers.Authorization = 'Bearer ' + token;
+
+    /* GitHub Pages 等纯静态托管：只读接口直接用本地数据，写接口提示需本地后端 */
+    if (PAN_STATIC_HOST) {
+      if (!opt.method || opt.method === 'GET') {
+        var staticData = PAN.fallback.resolve(path);
+        if (staticData !== null) {
+          console.log('[pan__api] 静态演示数据', path);
+          return Promise.resolve(staticData);
+        }
+      }
+      PAN.toast('静态演示环境：登录、下单与后台管理请本地启动后端');
+      return Promise.reject(new Error('静态演示环境不支持该接口'));
+    }
 
     return fetch(PAN.API_BASE + path, {
       method: opt.method || 'GET',
@@ -92,6 +188,11 @@
           throw new Error(json.msg || '未登录');
         }
         if (json.code !== 0) {
+          var fallbackData = tryFallback(path, opt);
+          if (fallbackData !== null) {
+            console.log('[pan__api] 使用本地静态数据', path);
+            return fallbackData;
+          }
           console.error('[pan__api] 业务失败', path, json);
           if (opt.silent !== true) PAN.toast(json.msg || '操作失败');
           throw new Error(json.msg || '操作失败');
@@ -100,6 +201,11 @@
         return json.data;
       })
       .catch(function (err) {
+        var fallbackData = tryFallback(path, opt);
+        if (fallbackData !== null) {
+          console.log('[pan__api] 使用本地静态数据', path);
+          return fallbackData;
+        }
         console.error('[pan__api] 请求异常', path, err);
         throw err;
       });

@@ -238,3 +238,18 @@
 
 - 大模型：deepseek-flash
 - 产出与修改：把全局设计变量改为参考页配色（`#f7f4ec / #2f6b4f / #e3efe5 / #d98e3f`），标题字体由衬线改为无衬线；导航由下划线改为浅绿胶囊；卡片改为无边框圆角 + 柔和阴影，价格统一品牌绿；8 个前台页面统一品牌字标「轻禾轻食 FRESH & LIGHT」与 4 项胶囊导航（首页 / 菜单 / 品牌故事 / 搜索），登录、注册、个人中心、搜索、关于、列表、详情页版式随新变量统一；后台管理保持深色侧栏不变。
+
+---
+
+## 第 16 条
+
+- 时间：2026-12-14 17:05
+- 提示词全文：
+
+```
+为什么页面打开还是这个样子（附截图：GitHub Pages 打开 https://pytnosleepy.github.io/pyt--24001010906/ 显示的是 README）
+https://pytnosleepy.github.io/pyt--24001010906/
+```
+
+- 大模型：deepseek-flash
+- 产出与修改：新增根目录 `index.html`（自动跳转到 `frontend/index.html`）与 `.nojekyll`，解决 Pages 无首页时渲染 README 的问题；新增 `frontend/js/pan__fallback.js`（由 MySQL 导出的分类、菜品、评价、品牌内容数据），并在 `pan__common.js` 中增加静态托管判断：GitHub Pages 等纯静态环境下只读接口走本地数据，登录/下单/后台提示需本地后端；README 补充「GitHub Pages 静态演示」说明。

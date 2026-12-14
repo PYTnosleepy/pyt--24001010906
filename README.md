@@ -201,3 +201,16 @@ node app.js
 - 页面文字全部由 HTML + CSS 渲染；
 - ECharts 为本地文件 `frontend/js/echarts.min.js`（Apache-2.0），未通过 CDN 引入；
 - 大模型密钥仅保存在 `backend/.env`，不进入前端代码与 Git 仓库。
+
+---
+
+## 八、GitHub Pages 静态演示
+
+仓库已配置 GitHub Pages（main 分支根目录）：
+
+- 根目录 `index.html` 会自动跳转到 `frontend/index.html`；
+- 根目录 `.nojekyll` 关闭 Jekyll 处理，避免直接渲染 README；
+- 纯静态环境下没有 Node 后端，前端会自动改用 `frontend/js/pan__fallback.js` 中由数据库导出的数据，首页、菜单列表、详情、搜索、品牌故事均可正常浏览；
+- 登录、注册、收藏、下单、后台管理与 AI 营养师依赖后端接口，在 Pages 上会提示「静态演示环境」，完整功能请按第四节在本地启动 Node 服务。
+
+访问地址：<https://pytnosleepy.github.io/pyt--24001010906/>
