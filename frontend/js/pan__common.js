@@ -12,14 +12,15 @@
   window.PAN = PAN;
 
   /* 接口地址：后端 906 端口同源访问；用 Live Server 预览时自动指向 906 */
+  var PAN_IS_LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/i.test(location.hostname) || location.protocol === 'file:';
   PAN.API_BASE = (function () {
     var custom = window.PAN_CONFIG && window.PAN_CONFIG.apiBase;
-    if (custom) return String(custom).replace(/\/+$/, '') + '/api';
+    if (custom && !PAN_IS_LOCAL) return String(custom).replace(/\/+$/, '') + '/api';
     if (location.protocol === 'file:') return 'http://localhost:906/api';
     if (location.port === '906' || location.port === '') return '/api';
     return location.protocol + '//' + location.hostname + ':906/api';
   })();
-  PAN.API_CUSTOM = !!(window.PAN_CONFIG && window.PAN_CONFIG.apiBase);
+  PAN.API_CUSTOM = !!(window.PAN_CONFIG && window.PAN_CONFIG.apiBase) && !PAN_IS_LOCAL;
 
   PAN.TOKEN_KEY = 'pan__token';
   PAN.USER_KEY = 'pan__user';
