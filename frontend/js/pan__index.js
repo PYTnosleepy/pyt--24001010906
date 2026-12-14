@@ -2,101 +2,63 @@
  * 姓名：潘一天 | 学号：24001010906 |
  * 时间：2026-12-14 | 大模型：deepseek-flash
  *
- * 首页脚本：分类渲染、推荐菜品渲染与筛选、轮播图、Canvas 粒子动画、AI 营养师对话
+ * 首页脚本（新版式）：整屏轮播、分类产品轨道、Canvas 粒子、AI 营养师对话、订阅表单校验
  */
 (function () {
   'use strict';
-
   var PAN = window.PAN;
+
   var state = {
-    recommends: [],
-    chip: 'all'
+    dishes: [],
+    categories: [],
+    group: 'all',
+    slide: 0
   };
 
-  /* ---------- 分类 ---------- */
-  function renderCategories(list) {
-    var box = document.getElementById('pan-cat-list');
-    if (!box) return;
-    var icons = ['leaf', 'bowl', 'star', 'clock', 'fire', 'heart', 'shield', 'sunrise'];
-    box.innerHTML = list.map(function (cat, index) {
-      return '<a class="pan__cat" href="list.html?categoryId=' + cat.id + '">' +
-        '<span class="pan__cat-icon">' + PAN.util.icon(icons[index % icons.length], 'pan__icon--lg') + '</span>' +
-        '<span>' + PAN.util.escape(cat.name) + '</span>' +
-        '<span style="font-size:11px;color:#6f7469">' + cat.dishCount + ' 道</span>' +
-        '</a>';
-    }).join('');
-  }
+  var GROUPS = {
+    all: null,
+    salad: ['salad'],
+    staple: ['staple', 'wrap'],
+    soup: ['soup'],
+    juice: ['juice'],
+    dessert: ['dessert', 'breakfast', 'protein']
+  };
 
-  /* ---------- 推荐菜品 ---------- */
-  function matchChip(dish, chip) {
-    if (chip === 'all') return true;
-    var tags = dish.tags || '';
-    if (chip === 'protein') return tags.indexOf('高蛋白') > -1;
-    if (chip === 'low') return Number(dish.kcal) <= 380;
-    if (chip === 'vegan') return tags.indexOf('素食') > -1 || tags.indexOf('植物蛋白') > -1;
-    return true;
-  }
-
-  function renderRecommends() {
-    var box = document.getElementById('pan-recommend-list');
-    if (!box) return;
-    var list = state.recommends.filter(function (dish) { return matchChip(dish, state.chip); });
-    if (!list.length) {
-      box.innerHTML = '<div class="pan__empty" style="grid-column:1/-1">' +
-        PAN.util.icon('search') + '<p>这个筛选下暂时没有菜品，换个条件试试。</p></div>';
-      return;
-    }
-    box.innerHTML = list.map(function (dish) { return PAN.ui.dishCard(dish); }).join('');
-    PAN.ui.bindDishEvents(box);
-  }
-
-  function initChips() {
-    var chips = document.getElementById('pan-recommend-chips');
-    if (!chips) return;
-    chips.addEventListener('click', function (event) {
-      var btn = event.target.closest('[data-pan-chip]');
-      if (!btn) return;
-      state.chip = btn.dataset.panChip;
-      chips.querySelectorAll('.pan__chip').forEach(function (el) {
-        el.classList.toggle('is-active', el === btn);
-      });
-      renderRecommends();
-    });
-  }
-
-  /* ---------- 轮播图 ---------- */
-  function initCarousel() {
-    var root = document.getElementById('pan-carousel');
+  /* ---------- 首屏轮播 ---------- */
+  function initHero() {
+    var root = document.getElementById('pan-home-hero');
     if (!root) return;
     var track = root.querySelector('[data-pan-track]');
     var slides = track.children;
     var dotsBox = root.querySelector('[data-pan-dots]');
-    var index = 0;
+    var counter = root.querySelector('[data-pan-counter]');
     var timer = null;
 
     dotsBox.innerHTML = Array.prototype.map.call(slides, function (_, i) {
-      return '<button class="pan__dot' + (i === 0 ? ' is-active' : '') + '" data-pan-dot="' + i + '" aria-label="第 ' + (i + 1) + ' 张"></button>';
+      return '<button class="pan__dot' + (i === 0 ? ' is-active' : '') + '" data-pan-dot="' + i +
+        '" aria-label="第 ' + (i + 1) + ' 张"></button>';
     }).join('');
 
     function go(target) {
-      index = (target + slides.length) % slides.length;
-      track.style.transform = 'translateX(' + (-index * 100) + '%)';
+      state.slide = (target + slides.length) % slides.length;
+      track.style.transform = 'translateX(' + (-state.slide * 100) + '%)';
       dotsBox.querySelectorAll('.pan__dot').forEach(function (dot, i) {
-        dot.classList.toggle('is-active', i === index);
+        dot.classList.toggle('is-active', i === state.slide);
       });
+      if (counter) counter.textContent = String(state.slide + 1).padStart(2, '0');
     }
 
     function play() {
       stop();
-      timer = setInterval(function () { go(index + 1); }, 5200);
+      timer = setInterval(function () { go(state.slide + 1); }, 6500);
     }
     function stop() {
       if (timer) clearInterval(timer);
       timer = null;
     }
 
-    root.querySelector('[data-pan-prev]').addEventListener('click', function () { go(index - 1); play(); });
-    root.querySelector('[data-pan-next]').addEventListener('click', function () { go(index + 1); play(); });
+    root.querySelector('[data-pan-prev]').addEventListener('click', function () { go(state.slide - 1); play(); });
+    root.querySelector('[data-pan-next]').addEventListener('click', function () { go(state.slide + 1); play(); });
     dotsBox.addEventListener('click', function (event) {
       var dot = event.target.closest('[data-pan-dot]');
       if (!dot) return;
@@ -106,12 +68,12 @@
     root.addEventListener('mouseenter', stop);
     root.addEventListener('mouseleave', play);
     play();
-    console.log('[pan__index] 轮播图已启动，共 ' + slides.length + ' 张');
+    console.log('[pan__index] 首屏轮播已启动，共 ' + slides.length + ' 张');
   }
 
-  /* ---------- Canvas 粒子动画 ---------- */
+  /* ---------- Canvas 粒子（首屏背景） ---------- */
   function initCanvas() {
-    var canvas = document.getElementById('pan-hero-canvas');
+    var canvas = document.getElementById('pan-home-canvas');
     if (!canvas) return;
     var ctx = canvas.getContext('2d');
     var dpr = window.devicePixelRatio || 1;
@@ -123,21 +85,21 @@
       canvas.width = rect.width * dpr;
       canvas.height = rect.height * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      seed(rect.width, rect.height);
     }
 
-    function seed() {
-      var rect = canvas.getBoundingClientRect();
+    function seed(width, height) {
       particles = [];
-      var count = Math.min(46, Math.floor(rect.width / 26));
+      var count = Math.min(38, Math.floor(width / 34));
       for (var i = 0; i < count; i++) {
         particles.push({
-          x: Math.random() * rect.width,
-          y: Math.random() * rect.height,
-          r: 2 + Math.random() * 4,
-          vx: (Math.random() - 0.5) * 0.25,
-          vy: -0.15 - Math.random() * 0.35,
-          alpha: 0.18 + Math.random() * 0.3,
-          hue: Math.random() > 0.5 ? '111,143,78' : '200,168,108'
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 1.5 + Math.random() * 3,
+          vx: (Math.random() - 0.5) * 0.18,
+          vy: -0.1 - Math.random() * 0.28,
+          alpha: 0.1 + Math.random() * 0.18,
+          hue: Math.random() > 0.5 ? '111,143,78' : '208,138,62'
         });
       }
     }
@@ -149,12 +111,12 @@
       particles.forEach(function (p) {
         p.x += p.vx;
         p.y += p.vy;
-        if (p.y < -10) {
-          p.y = rect.height + 10;
+        if (p.y < -12) {
+          p.y = rect.height + 12;
           p.x = Math.random() * rect.width;
         }
-        if (p.x < -10) p.x = rect.width + 10;
-        if (p.x > rect.width + 10) p.x = -10;
+        if (p.x < -12) p.x = rect.width + 12;
+        if (p.x > rect.width + 12) p.x = -12;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fillStyle = 'rgba(' + p.hue + ',' + p.alpha + ')';
@@ -164,19 +126,79 @@
     }
 
     resize();
-    seed();
     draw();
-
-    window.addEventListener('resize', function () {
-      resize();
-      seed();
-    });
-
+    window.addEventListener('resize', resize);
     document.addEventListener('visibilitychange', function () {
       running = !document.hidden;
       if (running) draw();
     });
     console.log('[pan__index] Canvas 粒子动画已启动');
+  }
+
+  /* ---------- 产品卡片 ---------- */
+  function categoryIdsOf(group) {
+    var slugs = GROUPS[group];
+    if (!slugs) return null;
+    var ids = [];
+    state.categories.forEach(function (cat) {
+      if (slugs.indexOf(cat.slug) > -1) ids.push(cat.id);
+    });
+    return ids;
+  }
+
+  function cardHtml(dish) {
+    var href = 'detail.html?id=' + dish.id;
+    return '<article class="pan__home-card">' +
+      '<div class="pan__home-card-media">' +
+      '<a href="' + href + '"><img src="' + PAN.util.escape(dish.cover) + '" alt="' + PAN.util.escape(dish.name) +
+      '" loading="lazy" width="316" height="316"></a>' +
+      '<button class="pan__home-fav" data-pan-fav="' + dish.id + '" aria-label="收藏 ' + PAN.util.escape(dish.name) + '">' +
+      PAN.util.icon('heart', 'pan__icon--sm') + '</button>' +
+      '</div>' +
+      '<div class="pan__home-card-body">' +
+      '<a href="' + href + '"><h3>' + PAN.util.escape(dish.name) + '<span>¥' + Number(dish.price).toFixed(2) + '</span></h3></a>' +
+      '<p>' + PAN.util.escape(dish.summary || dish.ingredients) + '</p>' +
+      '<div class="pan__home-card-foot">' +
+      '<span>' + dish.kcal + ' kcal · 蛋白 ' + dish.protein + 'g</span>' +
+      '<a href="' + href + '">立即点单 →</a>' +
+      '</div></div></article>';
+  }
+
+  function renderRail() {
+    var rail = document.getElementById('pan-home-rail');
+    if (!rail) return;
+    var ids = categoryIdsOf(state.group);
+    var list = state.dishes.filter(function (dish) {
+      return !ids || ids.indexOf(dish.categoryId) > -1;
+    });
+    if (!list.length) {
+      rail.innerHTML = '<div class="pan__empty" style="flex:1 0 100%">' +
+        PAN.util.icon('search') + '<p>这个分类暂时没有菜品。</p></div>';
+      return;
+    }
+    rail.innerHTML = list.map(cardHtml).join('');
+    rail.scrollLeft = 0;
+    rail.querySelectorAll('[data-pan-fav]').forEach(function (btn) {
+      btn.addEventListener('click', function (event) {
+        event.preventDefault();
+        PAN.favorite.toggle(Number(btn.dataset.panFav), btn);
+      });
+    });
+    console.log('[pan__index] 产品轨道渲染 ' + list.length + ' 条，分组：' + state.group);
+  }
+
+  function initTabs() {
+    var tabs = document.getElementById('pan-home-tabs');
+    if (!tabs) return;
+    tabs.addEventListener('click', function (event) {
+      var btn = event.target.closest('[data-pan-group]');
+      if (!btn) return;
+      state.group = btn.dataset.panGroup;
+      tabs.querySelectorAll('button').forEach(function (el) {
+        el.classList.toggle('is-active', el === btn);
+      });
+      renderRail();
+    });
   }
 
   /* ---------- AI 营养师 ---------- */
@@ -218,30 +240,59 @@
     });
   }
 
+  /* ---------- 订阅表单校验 ---------- */
+  function initSignup() {
+    var form = document.getElementById('pan-signup-form');
+    if (!form) return;
+    var input = document.getElementById('pan-signup-email');
+    var tip = document.getElementById('pan-signup-tip');
+    var RE = /^[\w.+-]+@[\w-]+\.[\w.-]+$/;
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var email = input.value.trim();
+      if (!RE.test(email)) {
+        form.classList.add('has-error');
+        tip.textContent = '请输入正确的邮箱地址';
+        return;
+      }
+      form.classList.remove('has-error');
+      tip.textContent = '';
+      var list = PAN.storage.get('pan__newsletter', []);
+      if (list.indexOf(email) === -1) list.unshift(email);
+      PAN.storage.set('pan__newsletter', list.slice(0, 10));
+      input.value = '';
+      PAN.toast('订阅成功，每周一封，随时可退订');
+      console.log('[pan__signup] 订阅邮箱', email);
+    });
+
+    input.addEventListener('input', function () {
+      form.classList.remove('has-error');
+      tip.textContent = '';
+    });
+  }
+
   /* ---------- 启动 ---------- */
   document.addEventListener('DOMContentLoaded', function () {
-    initCarousel();
+    initHero();
     initCanvas();
-    initChips();
+    initTabs();
     initAi();
+    initSignup();
 
     Promise.all([
       PAN.request('/category/list', { silent: true }),
-      PAN.request('/dish/recommend?limit=8', { silent: true })
+      PAN.request('/dish/list?size=100', { silent: true })
     ]).then(function (results) {
-      var categories = results[0].list || [];
-      state.recommends = results[1].list || [];
-      renderCategories(categories);
-      renderRecommends();
-
-      var dishStat = document.querySelector('[data-pan-stat-dish]');
-      var catStat = document.querySelector('[data-pan-stat-cat]');
-      if (catStat) catStat.textContent = categories.length;
-      if (dishStat) {
-        dishStat.textContent = categories.reduce(function (sum, c) { return sum + Number(c.dishCount || 0); }, 0);
-      }
+      state.categories = results[0].list || [];
+      state.dishes = results[1].list || [];
+      renderRail();
+      var more = document.querySelector('.pan__home-more a');
+      if (more) more.textContent = '查看全部 ' + state.dishes.length + ' 道菜品 →';
     }).catch(function (err) {
       console.error('[pan__index] 首页数据加载失败', err);
+      document.getElementById('pan-home-rail').innerHTML =
+        '<div class="pan__empty" style="flex:1 0 100%"><p>菜单加载失败，请确认后端已启动。</p></div>';
     });
   });
 })();
