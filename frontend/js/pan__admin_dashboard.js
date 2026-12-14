@@ -44,7 +44,7 @@
       series: [{
         name: '订单量',
         type: 'line',
-        smooth: true,
+        smooth: 0.2,
         symbolSize: 8,
         data: daily.map(function (item) { return item.orderCount; }),
         itemStyle: { color: '#6f8f4e' },
@@ -67,8 +67,8 @@
       legend: { bottom: 0, icon: 'circle', textStyle: { color: '#6f7469', fontSize: 11 } },
       series: [{
         type: 'pie',
-        radius: ['46%', '70%'],
-        center: ['50%', '44%'],
+        radius: ['42%', '64%'],
+        center: ['50%', '42%'],
         avoidLabelOverlap: true,
         itemStyle: { borderColor: '#fff', borderWidth: 2 },
         label: { show: false },

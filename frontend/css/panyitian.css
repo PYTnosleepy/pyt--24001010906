@@ -1095,8 +1095,9 @@ button { cursor: pointer; border: none; background: none; }
 .pan__to-top:hover { background: var(--pan-green-2); }
 
 /* ========== 滚动淡入 ========== */
-.pan__reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
-.pan__reveal.is-in { opacity: 1; transform: none; }
+/* 默认保持可见，仅在进入视口时播放一次上浮淡入，避免内容被隐藏 */
+.pan__reveal { opacity: 1; transform: none; }
+.pan__reveal.is-in { animation: pan-rise 0.7s ease both; }
 
 /* ========== 骨架屏 ========== */
 .pan__skeleton {
