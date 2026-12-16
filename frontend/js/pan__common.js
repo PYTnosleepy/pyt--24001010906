@@ -210,8 +210,13 @@
           console.log('[pan__api] 使用本地静态数据', path);
           return fallbackData;
         }
+        var friendly = err;
+        if (err && /Failed to fetch|NetworkError|Load failed|network/i.test(String(err.message || ''))) {
+          friendly = new Error('无法连接后端服务（后端未启动或网络不可达）');
+          if (opt.silent !== true) PAN.toast('无法连接后端服务，请确认后端已启动');
+        }
         console.error('[pan__api] 请求异常', path, err);
-        throw err;
+        throw friendly;
       });
   };
 

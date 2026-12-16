@@ -8,13 +8,32 @@ Set-Location $root
 $sshExe = Join-Path $env:WINDIR 'System32\OpenSSH\ssh.exe'
 if (-not (Test-Path $sshExe)) { Write-Host '[错误] 未找到 OpenSSH 客户端'; exit 1 }
 
-# 检查本地后端
+# 检查 MySQL 服务，未启动则尝试启动
+$mysql = Get-Service MySQL84 -ErrorAction SilentlyContinue
+if ($mysql -and $mysql.Status -ne 'Running') {
+    Write-Host '[提示] MySQL84 未运行，正在启动...'
+    try { Start-Service MySQL84; Start-Sleep -Seconds 3 } catch { Write-Host '[警告] MySQL 启动失败，请手动启动 MySQL84' }
+}
+
+# 检查本地后端，未启动则自动启动
+$healthy = $false
 try {
     $health = Invoke-RestMethod -Uri 'http://127.0.0.1:906/api/health' -TimeoutSec 5
-    Write-Host "[检查] 本地后端正常，数据库状态：$($health.data.db)"
-} catch {
-    Write-Host '[错误] 本地后端未启动（906）。请先运行 start-demo.bat 或 cd backend; node app.js'
-    exit 1
+    if ($health.code -eq 0) { $healthy = $true; Write-Host "[检查] 本地后端正常，数据库状态：$($health.data.db)" }
+} catch {}
+
+if (-not $healthy) {
+    Write-Host '[提示] 本地后端未启动，正在自动启动（端口 906）...'
+    Start-Process -FilePath 'cmd.exe' -ArgumentList '/c','node app.js' -WorkingDirectory (Join-Path $root 'backend') -WindowStyle Hidden
+    for ($i = 0; $i -lt 20 -and -not $healthy; $i++) {
+        Start-Sleep -Seconds 1
+        try {
+            $health = Invoke-RestMethod -Uri 'http://127.0.0.1:906/api/health' -TimeoutSec 3
+            if ($health.code -eq 0) { $healthy = $true }
+        } catch {}
+    }
+    if (-not $healthy) { Write-Host '[错误] 后端启动失败，请手动执行 cd backend; node app.js 查看报错'; exit 1 }
+    Write-Host "[检查] 后端已启动，数据库状态：$($health.data.db)"
 }
 
 $stdout = Join-Path $root '_tunnel.log'

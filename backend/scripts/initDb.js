@@ -25,6 +25,7 @@ async function main() {
     ssl: useSsl
       ? { rejectUnauthorized: String(process.env.DB_SSL_REJECT_UNAUTHORIZED || 'true').toLowerCase() !== 'false' }
       : undefined,
+    allowPublicKeyRetrieval: !useSsl,
     multipleStatements: true,
     charset: 'utf8mb4'
   });

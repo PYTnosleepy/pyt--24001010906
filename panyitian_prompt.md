@@ -324,3 +324,17 @@ https://zeabur.com停运了
 
 - 大模型：deepseek-flash
 - 产出与修改：通过 OpenSSH 反向隧道（serveo.net）把本机 906 映射为 https 临时地址并验证公网 /api/health、/api/dish/list、/api/user/login、/api/ai/chat 均返回成功；`pan__config.js` 写入隧道地址，`pan__common.js` 调整 apiBase 仅对非本机页面生效（本地仍走 906）；新增 `start-tunnel.bat` / `start-tunnel.ps1` 一键重启隧道并自动推送配置；`.gitignore` 忽略隧道日志。
+
+---
+
+## 第 22 条
+
+- 时间：2026-12-16 22:18
+- 提示词全文：
+
+```
+按照你说的操作完之后是这样的（登录页提示 Failed to fetch）
+```
+
+- 大模型：deepseek-flash
+- 产出与修改：排查发现距上次配置已过两天，本地 906 后端与 serveo 隧道进程均已停止，页面仍在请求旧隧道地址；重启 MySQL84、后端与新的 serveo 隧道，更新 `pan__config.js` 的 `apiBase`；修复 MySQL 8 重启后 `caching_sha2_password` 需要 RSA 公钥的问题（`allowPublicKeyRetrieval`）；`pan__common.js` 将网络错误提示改为中文；`start-tunnel.ps1` 改为自动检查/启动 MySQL 与后端后再建隧道。
