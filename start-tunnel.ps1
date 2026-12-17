@@ -1,4 +1,4 @@
-# 姓名：潘一天 | 学号：24001010906 | 时间：2026-12-14 | 大模型：deepseek-flash
+﻿# 姓名：潘一天 | 学号：24001010906 | 时间：2026-12-14 | 大模型：deepseek-flash
 # 临时公网隧道：把本机 906 后端通过 serveo 映射为 https 地址，并自动更新 GitHub Pages 的 apiBase
 # 用法：双击 start-tunnel.bat，或在本目录执行 powershell -ExecutionPolicy Bypass -File start-tunnel.ps1
 # 说明：可被计划任务调用；隧道存活期间脚本保持运行，断开后退出码为 1 以便计划任务重启

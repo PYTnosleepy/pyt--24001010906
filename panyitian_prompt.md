@@ -338,3 +338,17 @@ https://zeabur.com停运了
 
 - 大模型：deepseek-flash
 - 产出与修改：排查发现距上次配置已过两天，本地 906 后端与 serveo 隧道进程均已停止，页面仍在请求旧隧道地址；重启 MySQL84、后端与新的 serveo 隧道，更新 `pan__config.js` 的 `apiBase`；修复 MySQL 8 重启后 `caching_sha2_password` 需要 RSA 公钥的问题（`allowPublicKeyRetrieval`）；`pan__common.js` 将网络错误提示改为中文；`start-tunnel.ps1` 改为自动检查/启动 MySQL 与后端后再建隧道。
+
+---
+
+## 第 23 条
+
+- 时间：2026-12-17 13:05
+- 提示词全文：
+
+```
+你直接操作一下吧
+```
+
+- 大模型：deepseek-flash
+- 产出与修改：重启 MySQL84、本机 906 后端与 serveo 隧道；修复 `start-tunnel.ps1` 在 Windows PowerShell 5.1 下因无 BOM 导致中文解析失败的问题（改为 UTF-8 BOM）、日志改到临时目录避免文件占用、自动结束旧隧道、增加公网健康检查；注册登录计划任务 `PanLightFoodDemo`（登录触发 + 每 10 分钟检查、断线重启），由任务自动更新 `pan__config.js` 并推送；清理被跟踪的临时文件。
