@@ -6,5 +6,5 @@
  * 后端部署到公网后，在这里填写后端地址（不带末尾斜杠），前端会请求 `${apiBase}/api`。
  */
 window.PAN_CONFIG = {
-  apiBase: 'https://8a1c2ebcc0b3316d-124-93-196-12.serveousercontent.com'
+  apiBase: 'https://b2d10faeae9a1957-124-93-196-12.serveousercontent.com'
 };
